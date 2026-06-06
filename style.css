@@ -1,0 +1,361 @@
+/* ============================================================
+   CALCULATOR — style.css
+   Premium dark glassmorphism design
+   ============================================================ */
+
+/* --- Google Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* --- CSS Reset & Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:           #080810;
+  --glass-bg:     rgba(255, 255, 255, 0.045);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-shadow: rgba(0, 0, 0, 0.55);
+
+  --btn-num-bg:   rgba(255, 255, 255, 0.07);
+  --btn-num-hover:rgba(255, 255, 255, 0.14);
+
+  --btn-func-bg:  rgba(180, 180, 255, 0.12);
+  --btn-func-hover:rgba(180, 180, 255, 0.22);
+  --btn-func-color:#a5b4fc;
+
+  --btn-op-bg:    rgba(139, 92, 246, 0.20);
+  --btn-op-hover: rgba(139, 92, 246, 0.36);
+  --btn-op-color: #c4b5fd;
+  --btn-op-active:#7c3aed;
+
+  --btn-eq-bg:    linear-gradient(135deg, #f97316, #ef4444);
+  --btn-eq-hover: linear-gradient(135deg, #fb923c, #f87171);
+  --btn-eq-shadow:rgba(249, 115, 22, 0.45);
+
+  --display-expr: rgba(255,255,255,0.38);
+  --display-main: #ffffff;
+
+  --radius-card:  28px;
+  --radius-btn:   18px;
+  --font:         'Outfit', sans-serif;
+
+  --transition:   0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--display-main);
+  overflow: hidden;
+}
+
+/* ============================================================
+   ANIMATED BACKGROUND ORBS
+   ============================================================ */
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: float 12s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, #6d28d9, transparent);
+  top: -100px; left: -80px;
+  animation-duration: 14s;
+}
+
+.orb-2 {
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, #1d4ed8, transparent);
+  bottom: -60px; right: -60px;
+  animation-duration: 10s;
+  animation-delay: -3s;
+}
+
+.orb-3 {
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, #be185d, transparent);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation-duration: 16s;
+  animation-delay: -7s;
+}
+
+@keyframes float {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, 20px) scale(1.08); }
+}
+
+/* ============================================================
+   LAYOUT WRAPPER
+   ============================================================ */
+.wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ============================================================
+   CALCULATOR CARD
+   ============================================================ */
+.calculator {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow:
+    0 8px 32px var(--glass-shadow),
+    0 0 0 1px rgba(255,255,255,0.04) inset,
+    0 1px 0 rgba(255,255,255,0.12) inset;
+  padding: 28px 24px 24px;
+  width: 340px;
+  animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============================================================
+   DISPLAY SECTION
+   ============================================================ */
+.display {
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  padding: 18px 20px 14px;
+  margin-bottom: 20px;
+  text-align: right;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.expression {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--display-expr);
+  min-height: 1.2em;
+  letter-spacing: 0.5px;
+  transition: opacity var(--transition);
+  word-break: break-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result {
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: var(--display-main);
+  letter-spacing: -1px;
+  line-height: 1;
+  transition: all 0.15s ease;
+  word-break: break-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result.shrink    { font-size: 2rem; }
+.result.shrink-xs { font-size: 1.4rem; }
+
+.result.pop {
+  animation: pop 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.92); opacity: 0.6; }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+/* ============================================================
+   BUTTON GRID
+   ============================================================ */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* ============================================================
+   BASE BUTTON
+   ============================================================ */
+.btn {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 1.25rem;
+  font-weight: 500;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  color: var(--display-main);
+}
+
+/* ripple base */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.btn:hover::after  { opacity: 1; }
+.btn:active::after { opacity: 0.5; }
+
+/* press animation */
+.btn:active,
+.btn.pressed {
+  transform: scale(0.92);
+}
+
+/* Number buttons */
+.btn-num {
+  background: var(--btn-num-bg);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.btn-num:hover {
+  background: var(--btn-num-hover);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+/* Function buttons (AC, +/-, %) */
+.btn-func {
+  background: var(--btn-func-bg);
+  color: var(--btn-func-color);
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.btn-func:hover {
+  background: var(--btn-func-hover);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.15);
+}
+
+/* Operator buttons */
+.btn-op {
+  background: var(--btn-op-bg);
+  color: var(--btn-op-color);
+  font-weight: 600;
+  font-size: 1.45rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.btn-op:hover {
+  background: var(--btn-op-hover);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.25);
+}
+.btn-op.active {
+  background: var(--btn-op-active);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.5);
+}
+
+/* Equals button */
+.btn-eq {
+  background: var(--btn-eq-bg);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  box-shadow: 0 4px 20px var(--btn-eq-shadow);
+}
+.btn-eq:hover {
+  background: var(--btn-eq-hover);
+  box-shadow: 0 6px 28px var(--btn-eq-shadow);
+  transform: translateY(-1px);
+}
+.btn-eq:active,
+.btn-eq.pressed {
+  transform: scale(0.92) translateY(0);
+}
+
+/* Zero button — spans 2 columns */
+.btn-zero {
+  grid-column: span 2;
+  justify-content: flex-start;
+  padding-left: 26px;
+  border-radius: var(--radius-btn);
+}
+
+/* ============================================================
+   KEYBOARD HINT
+   ============================================================ */
+.hint {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.22);
+  letter-spacing: 0.4px;
+}
+
+.hint kbd {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-family: var(--font);
+  font-size: 0.68rem;
+}
+
+/* ============================================================
+   RESPONSIVE — small screens
+   ============================================================ */
+@media (max-width: 380px) {
+  .calculator {
+    width: 100%;
+    padding: 20px 14px 18px;
+  }
+  .btn      { height: 62px; font-size: 1.1rem; }
+  .result   { font-size: 2.4rem; }
+  .buttons  { gap: 9px; }
+}
+
+@media (max-height: 680px) {
+  .btn { height: 60px; }
+  .calculator { padding-top: 18px; }
+}
